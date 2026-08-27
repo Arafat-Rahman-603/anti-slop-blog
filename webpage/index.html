@@ -10,33 +10,121 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
   <style>
     :root {
+      /* ── Semantic Surface Scale ── */
       --surface-base: #f5f7fc;
       --surface-raised: #ffffff;
       --surface-card: #edf1f9;
       --surface-hover: #e3eaf5;
       --surface-border: #d1daea;
       --surface-muted: #b4c2d8;
+
+      /* ── Text Scale ── */
       --text-primary: #0c1628;
       --text-secondary: #374f72;
       --text-muted: #7a93b5;
-      --text-link: #1d4ed8;
+      --text-link: #1a46c4;
+
+      /* ── Blue Semantic Hex Scale ── */
+      --blue-50: #eff4ff;
+      --blue-100: #dbe8fe;
+      --blue-200: #bfd3fe;
+      --blue-300: #93b4fd;
+      --blue-400: #6090fb;
+      --blue-500: #3c6ef6;
+      --blue-600: #1d4ed8;
+      --blue-700: #1a46c4;
+      --blue-800: #1e3fa5;
+      --blue-900: #1e3880;
+
+      /* ── Teal Semantic Hex Scale ── */
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-300: #5eead4;
+      --teal-400: #2dd4bf;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-800: #115e59;
+      --teal-900: #134e4a;
+
+      /* ── Amber Semantic Hex Scale ── */
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-300: #fcd34d;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+      --amber-700: #b45309;
+      --amber-800: #92400e;
+      --amber-900: #78350f;
+
+      /* ── Rose Semantic Hex Scale ── */
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-300: #fda4af;
+      --rose-400: #fb7185;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --rose-800: #9f1239;
+      --rose-900: #881337;
+
+      /* ── Emerald Semantic Hex Scale ── */
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-300: #6ee7b7;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+
+      /* ── Accent Aliases ── */
       --accent-primary: #1d4ed8;
-      --accent-glow: rgba(29, 78, 216, 0.08);
+      --accent-primary-bg: #eff4ff;
+      --accent-primary-border: #bfd3fe;
       --accent-teal: #0f766e;
+      --accent-teal-bg: #f0fdfa;
       --accent-amber: #b45309;
+      --accent-amber-bg: #fffbeb;
       --accent-rose: #be123c;
+      --accent-rose-bg: #fff1f2;
       --accent-emerald: #047857;
-      --accent-violet: #6d28d9;
+      --accent-emerald-bg: #ecfdf5;
+
+      /* ── Spatial Density Scale (4px base grid) ── */
+      --space-1: 4px;    /* 1 grid unit — table cell padding min */
+      --space-2: 8px;    /* 2 units — compact row gap */
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      /* ── Border Radius Scale (8px global base) ── */
       --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-md: 8px;   /* global default */
+      --radius-lg: 8px;   /* cards use 8px max */
+      --radius-xl: 8px;   /* enforce 8px hard cap */
+
+      /* ── Typography ── */
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Space Grotesk', sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+      /* ── Layout ── */
       --sidebar-w: 280px;
       --header-h: 56px;
     }
@@ -242,13 +330,12 @@
     }
 
     /* Mobile Sidebar Trigger & Overlay */
+    /* sidebar-overlay: no backdrop-filter — opaque semi-transparent layer */
     #sidebar-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(12, 22, 40, 0.45);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(12, 22, 40, 0.55);
       z-index: 140;
       opacity: 0;
       transition: opacity 0.25s ease;
@@ -285,13 +372,12 @@
       background: var(--surface-base);
     }
 
+    /* topbar: solid opaque surface — no backdrop blur */
     #topbar {
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(245, 247, 252, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #ffffff;
       border-bottom: 1px solid var(--surface-border);
       height: var(--header-h);
       display: flex;
@@ -456,27 +542,28 @@
       font-family: var(--font-mono);
     }
 
+    /* Callouts: 1px solid border, no asymmetric colored strips */
     .callout {
-      border-left: 3px solid var(--accent-primary);
-      background: var(--accent-glow);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      border: 1px solid var(--accent-primary-border);
+      background: var(--accent-primary-bg);
+      border-radius: var(--radius-md);
       padding: 16px 20px;
       margin: 24px 0;
     }
 
     .callout-amber {
-      border-color: #d97706;
-      background: rgba(180, 83, 9, 0.06);
+      border-color: var(--amber-200);
+      background: var(--amber-50);
     }
 
     .callout-teal {
-      border-color: #0f766e;
-      background: rgba(15, 118, 110, 0.06);
+      border-color: var(--teal-200);
+      background: var(--teal-50);
     }
 
     .callout-rose {
-      border-color: #be123c;
-      background: rgba(190, 18, 60, 0.06);
+      border-color: var(--rose-200);
+      background: var(--rose-50);
     }
 
     .callout p {
@@ -844,32 +931,7 @@
       box-shadow: 0 4px 16px rgba(29, 78, 216, 0.12);
     }
 
-    .metric-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--accent-primary);
-      opacity: 0.6;
-    }
-
-    .metric-card.teal::before {
-      background: var(--accent-teal);
-    }
-
-    .metric-card.amber::before {
-      background: var(--accent-amber);
-    }
-
-    .metric-card.rose::before {
-      background: var(--accent-rose);
-    }
-
-    .metric-card.violet::before {
-      background: var(--accent-violet);
-    }
+    /* No asymmetric colored top-edge strips on cards — depth via 1px solid border + box-shadow */
 
     .metric-label {
       font-family: var(--font-mono);
@@ -2517,27 +2579,16 @@
       opacity: 0.5;
     }
 
-    /* Interactive Slop Calculator Widget */
+    /* Interactive Slop Calculator Widget — flat surface, 1px solid border */
     .calc-widget {
-      background: linear-gradient(135deg, #f0f4fc 0%, #e8eef8 100%);
+      background: var(--surface-card);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-lg);
       padding: 28px;
       margin: 28px 0;
       position: relative;
-      overflow: hidden;
       width: 100%;
       box-sizing: border-box;
-    }
-
-    .calc-widget::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-teal));
     }
 
     .calc-widget-header {
@@ -3085,7 +3136,7 @@
 
     .checklist-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-teal));
+      background: var(--accent-primary);
       border-radius: 3px;
       transition: width 0.3s ease;
     }
@@ -3424,17 +3475,14 @@
 
       <!-- HERO -->
       <div class="section-block" id="sec-intro" style="margin-bottom:60px;">
-        <p
-          style="font-family:var(--font-mono);font-size:11px;color:var(--accent-teal);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;">
-          Comprehensive Research Framework</p>
         <h1
           style="font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--text-primary);line-height:1.15;letter-spacing:-0.025em;margin-bottom:20px;">
-          Quantifying and Eliminating<br />
-          <span style="color:#1d4ed8;">Algorithmic UI Defaults</span>
+          Quantify, Audit, and Eliminate<br />
+          <span style="color:#1d4ed8;">AI-Generated UI Defaults</span><br />
+          <span style="font-size:22px;font-weight:500;color:var(--text-secondary);letter-spacing:-0.01em;">for Front-End Engineers and Design Teams</span>
         </h1>
         <p style="font-size:16px;color:var(--text-secondary);max-width:680px;line-height:1.75;margin-bottom:28px;">
-          A Practical, Interactive, and Context-Aware Front-End Systems Framework for detecting, quantifying, and
-          systematically eliminating AI-generated design homogenization.
+          A production-grade, interactive governance framework that scores algorithmic homogenization risk across 13 taxonomy axes, provides real-time remediation protocols, and enforces design-token discipline through automated audit pipelines.
         </p>
         <div class="metric-grid" style="margin-top:0;">
           <div class="metric-card">
@@ -5754,65 +5802,48 @@ Where:
       <!-- SECTION 11 -->
       <section class="section-block" id="sec-11" aria-labelledby="sec-11-title">
         <div class="section-eyebrow"><span class="section-num">SECTION 11</span><span
-            class="section-tag">Synthesis</span>
+            class="section-tag">Operational Onboarding</span>
         </div>
-        <h2 class="section-title" id="sec-11-title">Strategic Synthesis &amp; Operational Roadmap</h2>
+        <h2 class="section-title" id="sec-11-title">Operational Onboarding Roadmap</h2>
         <div class="section-divider"></div>
         <div class="prose">
-          <p>Eliminating algorithmic UI defaults is not an argument against generative tools, but an
-            <strong>architectural
-              framework for elevating their output</strong>. By implementing rigorous quantitative checks, dynamic
-            context
-            engineering (DESIGN.md), structured anti-slop guidelines, and continuous automated auditing, design and
-            engineering teams can harness the speed of AI generation while maintaining visual distinction, brand value,
-            and accessible user experience.</p>
-          <h3>The Operational Implementation Sequence</h3>
+          <p>This roadmap maps to a concrete, sequential onboarding flow for teams adopting the Anti-Slop Governance System in production codebases. Each phase represents a real engineering milestone with specific tool commands, file artifacts, and acceptance criteria. Complete phases in order — skipping steps creates governance gaps.</p>
+          <h3>Phase-by-Phase Implementation Flow</h3>
         </div>
-        <div class="stage-pipeline"><span class="stage-title">Stage 1: Design Token System Baseline</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Define CSS custom properties in global stylesheet
-            (`globals.css`).</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Configure theme mapping in Tailwind/CSS utility config.</span>
-          <span class="stage-item"> &#9492;&#9472;&#9472; Lock font family variables and modular scale
-            boundaries.</span>
+        <div class="stage-pipeline"><span class="stage-title">Phase 1 &mdash; Design Token Bootstrap (Day 1, ~2 hrs)</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Create <code>globals.css</code> with full hex-scale custom properties for every brand color (50&ndash;900 steps).</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Define font-family variables: <code>--font-display: 'Space Grotesk'</code> for headings, <code>--font-sans: 'Plus Jakarta Sans'</code> for body, <code>--font-mono: 'JetBrains Mono'</code> for data.</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Lock spatial density: <code>--space-1: 4px</code> base grid for tables; <code>--radius-md: 8px</code> global cap for card borders.</span>
+          <span class="stage-item"> &#9492;&#9472;&#9472; <strong>Acceptance:</strong> Zero hardcoded hex values outside <code>globals.css</code>; stylelint passes with zero custom-property violations.</span>
           <span class="stage-connector"> |</span>
           <span class="stage-arrow"> &#8595;</span>
-          <span class="stage-title">Stage 2: Context File Injection</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Generate repository-level `DESIGN.md` file.</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Specify product archetype rules and spatial density
-            metrics.</span>
-          <span class="stage-item"> &#9492;&#9472;&#9472; Define explicit negative prompt constraints (forbidden
-            gradients/phrases).</span>
+          <span class="stage-title">Phase 2 &mdash; DESIGN.md Context File Deployment (Day 1&ndash;2, ~1 hr)</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Create <code>DESIGN.md</code> in repository root. Include: product archetype, target audience, spatial density rules, forbidden patterns list.</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Forbidden patterns to declare:</strong> <code>backdrop-filter</code>, purple/indigo gradients, <code>border-radius &gt; 8px</code> on cards, asymmetric colored border strips, pill badges above H1.</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Add <code>.cursorrules</code> or <code>CLAUDE.md</code> referencing <code>DESIGN.md</code> for AI agent context injection.</span>
+          <span class="stage-item"> &#9492;&#9472;&#9472; <strong>Acceptance:</strong> Any agent-run prompt reads <code>DESIGN.md</code> constraints before first file generation pass.</span>
           <span class="stage-connector"> |</span>
           <span class="stage-arrow"> &#8595;</span>
-          <span class="stage-title">Stage 3: Anti-Slop Code Generation</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Run generative coding agents (v0, Cursor, Claude) using system
-            prompt templates.</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Enforce complete interaction state matrices (`hover`,
-            `focus-visible`, `active`).</span>
-          <span class="stage-item"> &#9492;&#9472;&#9472; Implement dynamic, asymmetric grid structures.</span>
+          <span class="stage-title">Phase 3 &mdash; Anti-Slop Code Generation Pass (Day 2&ndash;3, per component)</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Run agent (v0, Cursor, Claude Code) with the Component Prompt Library contracts from Section 13, not open-ended prompts.</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Enforce complete interaction state matrices per generated component: <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>, <code>[disabled]</code>, loading skeleton, error state.</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Validate card borders: solid <code>1px var(--surface-border)</code> only &mdash; no colored left/top strips, no <code>border-radius</code> above <code>var(--radius-lg)</code>.</span>
+          <span class="stage-item"> &#9492;&#9472;&#9472; <strong>Acceptance:</strong> Slop Calculator (Section 8) scores the generated component at &le; 15 (Distinctive / Intentional band).</span>
           <span class="stage-connector"> |</span>
           <span class="stage-arrow"> &#8595;</span>
-          <span class="stage-title">Stage 4: Automated Post-Generation Audit</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Execute AST linting scripts to verify token adherence.</span>
-          <span class="stage-item"> &#9500;&#9472;&#9472; Run accessibility engines (Axe Core) for WCAG
-            compliance.</span>
-          <span class="stage-item"> &#9492;&#9472;&#9472; Perform mobile reflow testing (&lt;375px viewports) to
-            eliminate
-            visual defects.</span>
+          <span class="stage-title">Phase 4 &mdash; Automated Post-Generation Audit (Day 3&ndash;4, CI integration)</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Run <code>npx stylelint "**/*.css" --config .stylelintrc</code> with custom rules checking for forbidden properties (<code>backdrop-filter</code>, <code>blur()</code>).</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Run <code>npx axe-core</code> or Playwright accessibility audit against all interactive components; assert zero critical WCAG violations.</span>
+          <span class="stage-item"> &#9500;&#9472;&#9472; <strong>Action:</strong> Execute viewport reflow test suite at 320px, 375px, 768px, and 1280px; assert zero horizontal scroll on any breakpoint.</span>
+          <span class="stage-item"> &#9492;&#9472;&#9472; <strong>Acceptance:</strong> CI pipeline green &mdash; all checks pass before PR merge. Block merge on any slop signal above threshold.</span>
         </div>
         <div class="prose">
-          <h3>Key Implementation Milestones</h3>
+          <h3>Onboarding Milestone Acceptance Criteria</h3>
           <ol>
-            <li><strong>System Architecture Phase:</strong> Define explicit brand tokens, custom typography scales, and
-              surface elevation rules in a central design system repository.</li>
-            <li><strong>Context Engine Integration:</strong> Deploy repository-level DESIGN.md context instruction files
-              to lock AI coding agents into project-specific design decisions.</li>
-            <li><strong>Automated Audit Pipeline:</strong> Integrate AST stylelint scripts and WCAG accessibility
-              validators into CI/CD pipelines to catch default slop signals before pull requests merge.</li>
-            <li><strong>Ergonomic Refinement:</strong> Continually evaluate generated components against the
-              Contradiction
-              Test to ensure common design conventions are utilized intentionally rather than through unthinking
-              statistical default.</li>
+            <li><strong>Token Bootstrap Complete:</strong> <code>globals.css</code> exports named hex scales for all brand colors; zero raw hex values in component files; <code>stylelint</code> passes clean on CI.</li>
+            <li><strong>Context Files Deployed:</strong> <code>DESIGN.md</code> and agent rule files (<code>.cursorrules</code> / <code>CLAUDE.md</code>) committed to <code>main</code>; PR template references DESIGN.md checklist.</li>
+            <li><strong>First Component Batch Generated:</strong> Navbar, Hero, Feature Grid, and Pricing Table generated via Component Prompt Library; each passes the 19-Category Post-Generation Checklist (Section 9) at &ge; 80% complete.</li>
+            <li><strong>CI Pipeline Enforcing Governance:</strong> Stylelint, Axe accessibility audit, and viewport reflow tests running on every PR; slop signals failing the build are documented in PR comments with exact remediation steps.</li>
           </ol>
         </div>
       </section>
